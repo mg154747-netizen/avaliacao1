@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Quiz Raivoso</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel='stylesheet' type='text/css' media='screen' href='main.css'>
+    <script src='main.js'></script>
+</head>
+<body>
+    <h1>QUIZ PRA DEIXAR MALUCO</h1>
+    <form action="{% url 'gabarito' %}" method="post">
+        {% csrf_token %}
+        <p>
+            Nome Completo:
+            <input type="text" name="nome"> <br>
+        </p>
+        <h2>Questão 1: Qual É O ANIMAL MAIS AQUÁTICO DO MUNDO?</h2>
+        <input type="radio" name="q1" value="opc1"> O PEIXE<br>
+        <input type="radio" name="q1" value="opc2"> O SUBMARINO<br>
+        <input type="radio" name="q1" value="opc3"> O PADEIRO MERGULHADOR<br>
+
+        <h2>Questão 2: O QUE VOCÊ FAZ QUANDO A TELEVISÃO ACABA A BATERIA?</h2>
+        <p>
+            <input type="radio" name="q2" value="opc1"> COLOCA NO CARREGADOR<br>
+            <input type="radio" name="q2" value="opc2"> DÁ ARROZ PRA ELA<br>
+            <input type="radio" name="q2" value="opc3"> ASSOPRA IGUAL CARTUCHO DE PS2<br>
+        </p>
+        
+
+        <h2>Questão 3: QUAL O MELHOR LUGAR PARA GUARDAR GELO?</h2>
+        <input type="radio" name="q3" value="opc1"> NO FORNO<br>
+        <input type="radio" name="q3" value="opc2"> DENTRO DO SOL<br>
+        <input type="radio" name="q3" value="opc3"> NA GELADEIRA<br>
+        <p>
+            <input type="submit" value="CORRIGIR">
+        </p>
+            {% if nome %}
+                <h2>Gabarito de: {{ nome }}</h2>
+                <p>Você acertou {{ score }} de 3!</p>
+    
+                <ul>
+                <li>Questão 1: Sua resposta: {{ respostas.q1 }} | Correta: {{ gabarito.q1 }}</li>
+                <li>Questão 2: Sua resposta: {{ respostas.q2 }} | Correta: {{ gabarito.q2 }}</li>
+                <li>Questão 3: Sua resposta: {{ respostas.q3 }} | Correta: {{ gabarito.q3 }}</li>
+                </ul>
+            {% endif %}
+    </form>
+</body>
+</html>
